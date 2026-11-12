@@ -3,7 +3,6 @@ from datetime import datetime
 
 task_list = []
 
-# functions
 
 def add_task():
     task_desc = input("Please write a description/name for your task: ")
