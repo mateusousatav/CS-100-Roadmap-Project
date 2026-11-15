@@ -1,0 +1,174 @@
+# Functions
+
+import json
+from datetime import datetime
+from pprint import pprint
+
+task_list = []
+
+def add_task():
+
+    # Prompts the user continuously for a description. 
+    # The 'try/except' code checks whether the length of the description variable is 0, or if it is empty,
+    # if so, the code raises a value error, which then immediately jumps to the 'except' block outputting the error.
+    # This cycle continues until the user's input is deemed valid by the checker.
+
+    while True:
+        try:
+            task_desc = input("Please write a description/name for your task: ")
+            
+            if len(task_desc) == 0 or task_desc.isspace():
+                raise ValueError("The description you entered is invalid, please try again.")
+            break
+        except ValueError as error:
+            print(error)
+
+    # Like the code above, the code below checks the format of the 'due_date' variable.
+    # The code attempts to convert 'due_date' into a datetime object in the format specified.
+    # The neat thing about this datetime conversion is that python will automatically check for the format specified
+    # and throw a value error if 'due_date' is not the correct format.
+    
+    while True:            
+        try:
+            due_date = input("When is your task due? (MM/DD/YYYY): ")
+            correct_date = datetime.strptime(due_date, "%m/%d/%Y")
+            
+            break
+        except ValueError:
+            print("The format you entered is invalid, please use (MM/DD/YYYY)")            
+
+    completion_status = False
+
+    if len(task_list) == 0:
+        last_id = 1
+    else:
+        last_id = task_list[-1].get("id") + 1
+
+    keys = ["task_desc", "due_date", "completion_status", "id"]
+    values = [task_desc.strip(), due_date, completion_status, last_id]
+    task = {}
+
+    for i in range(len(keys)):
+        task[keys[i]] = values[i]
+        last_id += 1
+
+    task_list.append(task)
+    print("Successfully updated task list!\n")
+
+def display_tasks():
+    print("Here are your current tasks:\n")
+    for task in task_list:
+        for key in task:
+            print(f"{key}: {task[key]}")
+
+def remove_task():
+    remove = False
+    while True:
+        try:
+            task_id = int(input("\nWhich task would you like to remove? Type the ID number corresponding to your desired task.\nIf you don't want to remove a task anymore, type \'0\'\nYour input: "))
+            if task_id == 0:
+                break
+            elif task_id < 0 or task_id > len(task_list):
+                raise ValueError("Your input doesn't correspond to a task, please try again.")
+
+            check = int(input(f"\nYou have selected task {task_id}, are you sure you want to remove this task?\nType \'1\' if YES\nType \'2\' if NO\nIf you don't want to remove a task anymore, type \'0\'\nYour input: "))
+            if check == 0:
+                break
+            elif check == 1:
+                remove = True
+                break
+            elif check == 2:
+                raise ValueError("\nPlease choose another task to remove.")
+            else:
+                raise ValueError("Your input doesn't correspond to any valid option. Please try again")
+        except ValueError as err:
+            print(err)
+   
+    if not remove:
+        print("\nDeletion canceled.\n")
+        return
+    else:
+        del task_list[task_id-1]
+
+    count = 1
+    for task in task_list:
+        task["id"] = count
+        count += 1
+
+def modify_task():
+    is_desc = False
+    is_date = False
+    
+    while True:
+        try:
+            task_id = int(input("\nWhich task would you like to modify? Type the ID number corresponding to your desired task.\nIf you don't want to modify a task anymore, type \'0\'\nYour input: "))
+            if task_id == 0:
+                break
+            elif task_id < 0 or task_id > len(task_list):
+                raise ValueError("Your input doesn't correspond to a task, please try again.")
+    
+            mod = int(input("\nWhat about this task do you wish to modify?\nType \'1\' to change DESCRPITION\nType \'2\' to change DUE DATE\nIf you don't want to modify a task anymore, type \'0\'\nYour input: "))
+            if mod == 0:
+                break
+            elif mod == 1:
+                desc = input("Enter another description/name for your task: ")
+                is_desc = True
+                break
+            elif mod == 2:
+                while True:            
+                    try:
+                        due_date = input("Enter another due date for your task (MM/DD/YYYY): ")
+                        correct_date = datetime.strptime(due_date, "%m/%d/%Y")
+                        break
+                    except ValueError:
+                        print("The format you entered is invalid, please use (MM/DD/YYYY)")
+                is_date = True
+                break
+            else:
+                raise ValueError("Your input doesn't correspond to any valid option. Please try again")
+        except ValueError as err:
+            print(err)
+
+    if task_id == 0:
+            print("Modification calceled.")
+            return
+
+    if is_desc:
+            task_list[task_id - 1]["task_desc"] = desc
+            print(f"Task {task_id}: Description modified successfully!")
+            return
+
+    if is_date:
+        task_list[task_id - 1]["due_date"] = due_date
+        print(f"Task {task_id}: Due date modified successfully!")
+        return
+
+def toggle_completion():
+    complete = False
+    while True:
+            try:
+                task_id = int(input("\nWhich task would you like to toggle the completion of? Type the ID number corresponding to your desired task.\nIf you don't want to modify a task anymore, type \'0\'\nYour input: "))
+                if task_id == 0:
+                    break
+                elif task_id < 0 or task_id > len(task_list):
+                    raise ValueError("Your input doesn't correspond to a task, please try again.")
+                
+                mod = int(input(f"\nAre you sure you want to toggle the completion of task {task_id}?\nType \'1\' if YES\nType \'2\' if NO\nIf you don't want to toggle the completion of this task anymore type \'0\'\nYour input: "))
+                if mod == 0:
+                    break
+                elif mod == 1:
+                    complete = True
+                    break
+                elif mod == 2:
+                    raise ValueError("\nPlease choose another task whose completion you'd like to toggle.")
+                else:
+                    raise ValueError("Your input doesn't correspond to any valid option. Please try again")
+            except ValueError as err:
+                print(err)
+    if not complete:
+        print("Completion toggle canceled successfully.")
+        return
+    else:
+        task_list[task_id-1]["completion_status"] = not task_list[task_id-1]["completion_status"]
+        return
+
