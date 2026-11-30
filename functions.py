@@ -20,7 +20,8 @@ def getList():
 
 # Turns the scheduleList file into a copy of myList
 
-def updateFile(myList):
+def updateFile():
+    myList = task_list
     with open("scheduleList.txt", "w") as myFile:
         for i, line in enumerate(myList):
             json.dump(line, myFile)
