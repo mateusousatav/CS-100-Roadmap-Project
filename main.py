@@ -9,7 +9,10 @@
 
 import functions
 
-functions.getList()
+try:
+        functions.getList()
+except:
+        functions.task_list = []
 
 name = input("\nGood day! May I ask for your name?\nEnter your name: ")
 print(f"\nHello, {name}, please choose one of the following options below to get started" 
