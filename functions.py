@@ -14,7 +14,8 @@ def getList():
         myList = myFile.readlines()
         for i in range(len(myList)):
             myList[i] = json.loads(myList[i])
-        
+
+    global task_list
     task_list = myList
 
 
