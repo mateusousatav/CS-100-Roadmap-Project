@@ -9,6 +9,9 @@
 
 import functions
 
+# If the user has a file named "scheduleList.txt", the program will use that as a starting point for the task list.
+# otherwise, it makes an empty one
+
 try:
         functions.getList()
 except:
@@ -35,6 +38,9 @@ while True:
             raise ValueError("Invalid input; please enter a number between 1 and 6.")
         if menu == 6:
                 print("\nHave a good day!")
+
+                # before ending the program, the current task list is saved to scheduleList.txt
+                
                 functions.updateFile()
                 break
     except ValueError as err:
