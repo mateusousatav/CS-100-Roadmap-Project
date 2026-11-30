@@ -6,7 +6,7 @@ from pprint import pprint
 
 task_list = []
 
-# Returns a copy of the scheduleList file in list form
+# Makes task_list into a list version of the scheduleList file
 # This makes it easier to work with
 
 def getList():
@@ -15,14 +15,15 @@ def getList():
         for i in range(len(myList)):
             myList[i] = json.loads(myList[i])
         
-    return myList
+    task_list = myList
+
 
 # Turns the scheduleList file into a copy of myList
 
 def updateFile(myList):
     with open("scheduleList.txt", "w") as myFile:
         for i, line in enumerate(myList):
-            myFile.write(line.strip())
+            json.dump(line, myFile)
             if i < len(myList) - 1:
                 myFile.write("\n")
 
