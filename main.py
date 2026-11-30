@@ -9,9 +9,12 @@
 
 import functions
 
+functions.getList()
+
 name = input("\nGood day! May I ask for your name?\nEnter your name: ")
 print(f"\nHello, {name}, please choose one of the following options below to get started" 
         "\n(Type the corresponding number to make a choice).")
+
 while True:
     try:
         print("\nMENU")
@@ -28,8 +31,9 @@ while True:
         if menu < 1 or menu > 6:
             raise ValueError("Invalid input; please enter a number between 1 and 6.")
         if menu == 6:
-            print("\nHave a good day!")
-            break
+                print("\nHave a good day!")
+                functions.updateFile()
+                break
     except ValueError as err:
         print(err)
     print()
