@@ -80,6 +80,7 @@ def add_task():
 
     task_list.append(task)
     print("Successfully updated task list!\n")
+    updateFile()
 
 # If the task list is empty, a message is printed
 # othewise, the program iterates through the task list
@@ -137,6 +138,7 @@ def remove_task():
         for task in task_list:
             task["id"] = count
             count += 1
+        updateFile()
 
 # If the task list is empty, a message is printed
 # otherwise, the program asks for a valid id number
@@ -187,11 +189,13 @@ def modify_task():
         if is_desc:
                 task_list[task_id - 1]["task_desc"] = desc
                 print(f"Task {task_id}: Description modified successfully!")
+                updateFile()
                 return
 
         if is_date:
             task_list[task_id - 1]["due_date"] = due_date
             print(f"Task {task_id}: Due date modified successfully!")
+            updateFile()
             return
 
 # If the task list is empty, a message is printed
@@ -232,4 +236,5 @@ def toggle_completion():
             # not False = True
             
             task_list[task_id-1]["completion_status"] = not task_list[task_id-1]["completion_status"]
+            updateFile()
             return
