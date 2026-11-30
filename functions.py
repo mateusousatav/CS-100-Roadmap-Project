@@ -15,11 +15,14 @@ def getList():
         for i in range(len(myList)):
             myList[i] = json.loads(myList[i])
 
+    # task_list is set equal to something. Without "global", the program would declare a new list named "task_list".
+    # In that case, the original task_list would remain unchanged
     global task_list
     task_list = myList
 
 
-# Turns the scheduleList file into a copy of myList
+# Turns the scheduleList file into a copy of myList. Each line contains one task/dictionary
+# If there isn't a file with that name, one is created
 
 def updateFile():
     myList = task_list
@@ -74,10 +77,13 @@ def add_task():
 
     for i in range(len(keys)):
         task[keys[i]] = values[i]
-        last_id += 1
 
     task_list.append(task)
     print("Successfully updated task list!\n")
+
+# If the task list is empty, a message is printed
+# othewise, the program iterates through the task list
+# it iterates through each of these tasks, and prints all values stored within 
 
 def display_tasks():
     if(len(task_list)) == 0:
@@ -87,6 +93,10 @@ def display_tasks():
         for task in task_list:
             for key in task:
                 print(f"{key}: {task[key]}")
+
+# If the task list is empty, a message is printed
+# otherwise, the program asks for a valid id number
+# The program checks for confirmation, deleting or not deleting the task depending on user input
 
 def remove_task():
     if len(task_list) == 0:
@@ -121,10 +131,17 @@ def remove_task():
             del task_list[task_id-1]
             print("Task removed.")
 
+        # If a task is removed, the id's of each task are re-done to match their new positions in the list
+
         count = 1
         for task in task_list:
             task["id"] = count
             count += 1
+
+# If the task list is empty, a message is printed
+# otherwise, the program asks for a valid id number
+# The program then asks the user what they want to change
+# depending on input, the program changes the description, the date, or nothing
 
 def modify_task():
     if len(task_list) == 0:
@@ -177,6 +194,10 @@ def modify_task():
             print(f"Task {task_id}: Due date modified successfully!")
             return
 
+# If the task list is empty, a message is printed
+# othewise, the program asks for a valid id number
+# The program asks for confirmation, allowing the user to cancel the toggle or switch which task they're toggling
+
 def toggle_completion():
     if len(task_list) == 0:
         print("You have no tasks to toggle; please make another choice.")
@@ -206,5 +227,9 @@ def toggle_completion():
             print("Completion toggle canceled successfully.")
             return
         else:
+            # This part works because the completion status is a boolean variable
+            # not True = False
+            # not False = True
+            
             task_list[task_id-1]["completion_status"] = not task_list[task_id-1]["completion_status"]
             return
