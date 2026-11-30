@@ -6,6 +6,27 @@ from pprint import pprint
 
 task_list = []
 
+# Returns a copy of the scheduleList file in list form
+# This makes it easier to work with
+
+def getList():
+    with open("scheduleList.txt", "r") as myFile:
+        myList = myFile.readlines()
+        for i in range(len(myList)):
+            myList[i] = json.loads(myList[i])
+        
+    return myList
+
+# Turns the scheduleList file into a copy of myList
+
+def updateFile(myList):
+    with open("scheduleList.txt", "w") as myFile:
+        for i, line in enumerate(myList):
+            myFile.write(line.strip())
+            if i < len(myList) - 1:
+                myFile.write("\n")
+
+
 def add_task():
 
     # Prompts the user continuously for a description. 
