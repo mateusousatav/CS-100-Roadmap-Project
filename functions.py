@@ -52,7 +52,7 @@ def add_task():
 
     # Like the code above, the code below checks the format of the 'due_date' variable.
     # The code attempts to convert 'due_date' into a datetime object in the format specified.
-    # The neat thing about this datetime conversion is that python will automatically check for the format specified
+    # The neat thing about this datetime conversion is that Python will automatically check for the format specified
     # and throw a value error if 'due_date' is not the correct format.
     
     while True:            
@@ -83,7 +83,7 @@ def add_task():
     updateFile()
 
 # If the task list is empty, a message is printed
-# othewise, the program iterates through the task list
+# otherwise, the program iterates through the task list
 # it iterates through each of these tasks, and prints all values stored within 
 
 def display_tasks():
@@ -160,7 +160,7 @@ def modify_task():
                 elif task_id < 0 or task_id > len(task_list):
                     raise ValueError("Your input doesn't correspond to a task, please try again.")
         
-                mod = int(input("\nWhat about this task do you wish to modify?\nType \'1\' to change DESCRPITION\nType \'2\' to change DUE DATE\nIf you don't want to modify a task anymore, type \'0\'\nYour input: "))
+                mod = int(input("\nWhat about this task do you wish to modify?\nType \'1\' to change DESCRIPTION\nType \'2\' to change DUE DATE\nIf you don't want to modify a task anymore, type \'0\'\nYour input: "))
                 if mod == 0:
                     break
                 elif mod == 1:
@@ -183,7 +183,7 @@ def modify_task():
                 print(err)
 
         if task_id == 0:
-                print("Modification calceled.")
+                print("Modification canceled.")
                 return
 
         if is_desc:
@@ -199,7 +199,7 @@ def modify_task():
             return
 
 # If the task list is empty, a message is printed
-# othewise, the program asks for a valid id number
+# otherwise, the program asks for a valid id number
 # The program asks for confirmation, allowing the user to cancel the toggle or switch which task they're toggling
 
 def toggle_completion():
