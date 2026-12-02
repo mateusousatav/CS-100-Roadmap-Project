@@ -1,2 +1,0 @@
-{"task_desc": "Math Homework", "due_date": "12/12/2026", "completion_status": false, "id": 1}
-{"task_desc": "Physics Homework", "due_date": "12/10/2026", "completion_status": true, "id": 2}
